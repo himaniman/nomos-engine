@@ -69,6 +69,9 @@ class Land:
     ticks: int = 0          # the length of a life; 0: forty ticks to every room
     shift: float = 0.0      # at the half of a life this share of the walls opens and as many open places close
     reborn: bool = False    # a look: at that change the body is born again, its memory empty
+    alike: float = 0.0      # this share of the rooms wear the look of another room
+    anyroom: bool = False   # with `alike`: the rooms with a tree too (off: every tree's room looks like no other)
+    noise: float = 0.0      # eyes that err: the chance, a tick, that a bit of the look seen is wrong
 
     @property
     def rooms(self) -> int:
@@ -154,6 +157,23 @@ def moved(nxt: torch.Tensor, shape: Land, gen: torch.Generator) -> torch.Tensor:
         else:
             put(*opens[i], True)
     return new
+
+
+def twins(looks: torch.Tensor, trees: torch.Tensor, shape: Land, gen: torch.Generator) -> torch.Tensor:
+    """The looks of a land in which a share `shape.alike` of the rooms wear the look of another
+    room: each of them takes the look of one of the rooms left as they were, at random. Unless
+    `shape.anyroom` no room with a tree is among them or among those they look like. The
+    ways, the trees and the room the body is born in are the land's as before."""
+    n = len(looks)
+    free = torch.ones(n, dtype=torch.bool)
+    if not shape.anyroom:
+        free[trees] = False
+    rooms = free.nonzero().flatten()
+    rooms = rooms[torch.randperm(len(rooms), generator=gen)]
+    k = min(round(shape.alike * n), len(rooms) - 1)
+    out = looks.clone()
+    out[rooms[:k]] = looks[rooms[k:][torch.randint(len(rooms) - k, (k,), generator=gen)]]
+    return out
 
 
 def roads(nxt: torch.Tensor) -> torch.Tensor:
@@ -643,7 +663,8 @@ class Mind(Blind):
 
 
 def live(mind, looks: torch.Tensor, nxt: torch.Tensor, trees: torch.Tensor, start: int, ticks: int,
-         gen: torch.Generator, fruits: int = 0, watch=None, later: tuple | None = None, reborn=None) -> dict:
+         gen: torch.Generator, fruits: int = 0, watch=None, later: tuple | None = None, reborn=None,
+         noise: float = 0.0) -> dict:
     """One life. {"meals": [the tick of each], "trips": [(shortest road, steps taken, the tick
     it ended)], "planned": ticks on which a thought found a road, "walked": (rooms, 4) how
     often each way out of each room was gone, "early": the share of ways gone by an eighth of
@@ -656,22 +677,31 @@ def live(mind, looks: torch.Tensor, nxt: torch.Tensor, trees: torch.Tensor, star
     trees bear. `watch(tick, room, fruit, way, planned)` is called before every step. `later`: (a tick,
     the land's ways from that tick on): the land changes in mid-life. `reborn`: at that tick
     the body is born again: this is called and gives the new one, where the old one stands,
-    and the ways gone are counted afresh."""
+    and the ways gone are counted afresh. `noise`: the body's eyes err, each bit of the look it
+    sees is wrong on a tick with this chance (dice of their own); the look of the fruit's room
+    it is told is never wrong."""
     far = roads(nxt)
     order = torch.Generator().manual_seed(fruits)       # the land's own dice, not the body's
+    eyes = torch.Generator().manual_seed(fruits + 15_485_863)
+
+    def seen(at: int) -> torch.Tensor:
+        if not noise:
+            return looks[at]
+        return torch.where(torch.rand(looks.shape[-1], generator=eyes) < noise, -looks[at], looks[at])
+
     other = lambda room: int(trees[trees != room][torch.randint(int((trees != room).sum()), (1,), generator=order)])
     room, fruit, since = start, other(start), 0
     trip = int(far[room, fruit])
     out = {"meals": [], "trips": [], "planned": 0, "walked": torch.zeros(len(looks), 4)}
     gone = {"thoughts": 0, "sought": 0, "hops": 0}      # of a body that was, before it was born again
-    mind.see(looks[room], -1)
+    mind.see(seen(room), -1)
     for t in range(ticks):
         if later is not None and t == later[0]:         # the land changes under the body's feet
             nxt, far = later[1], roads(later[1])
             if reborn is not None:
                 gone = {k: n + getattr(mind, k, 0) for k, n in gone.items()}
                 mind, out["walked"] = reborn(), torch.zeros(len(looks), 4)
-                mind.see(looks[room], -1)
+                mind.see(seen(room), -1)
         if room == fruit:                       # it eats, and another tree bears
             out["meals"].append(t)
             out["trips"].append((trip, t - since, t))
@@ -686,7 +716,7 @@ def live(mind, looks: torch.Tensor, nxt: torch.Tensor, trees: torch.Tensor, star
             watch(t, room, fruit, way, plan is not None)
         out["walked"][room, way] += 1
         room = int(nxt[room, way])
-        mind.see(looks[room], way)
+        mind.see(seen(room), way)
     out["thoughts"] = gone["thoughts"] + getattr(mind, "thoughts", 0)
     out["sought"] = gone["sought"] + getattr(mind, "sought", 0)
     out["hops"] = gone["hops"] + getattr(mind, "hops", 0)
@@ -842,6 +872,8 @@ def examine(arm: str, shape: Land, lives: int = 16, path: str | None = None, m: 
     for i in range(lives):
         gen = torch.Generator().manual_seed(seed + 1000 * shape.side + i)
         looks, nxt, trees, start = land(bits, shape, gen)
+        if shape.alike:                         # dice of their own: the ways, trees and fruits of the land of rooms all unlike
+            looks = twins(looks, trees, shape, torch.Generator().manual_seed(seed + 1000 * shape.side + i + 104_729))
         later, end = None, nxt
         if shape.shift:                         # the change has dice of its own: the land is the same up to it
             end = moved(nxt, shape, torch.Generator().manual_seed(seed + 1000 * shape.side + i + 7919))
@@ -850,7 +882,8 @@ def examine(arm: str, shape: Land, lives: int = 16, path: str | None = None, m: 
             mind = body_for(arm, model, m, looks, nxt, gen, **think)
             # born again at the change: the same make of body, its memory empty (one born knowing: the new land)
             again = (lambda: body_for(arm, model, m, looks, end, gen, **think)) if later and shape.reborn else None
-            life = live(mind, looks, nxt, trees, start, shape.life, gen, fruits=seed + i, later=later, reborn=again)
+            life = live(mind, looks, nxt, trees, start, shape.life, gen, fruits=seed + i, later=later, reborn=again,
+                        noise=shape.noise)
             mind = life.pop("body")
             if arm in ARMS:
                 life["map"] = known_map(mind, looks, end, life["walked"])
@@ -890,6 +923,12 @@ def main() -> None:
                    help="at the half of a life this share of the walls opens and as many open places close")
     p.add_argument("--reborn", action="store_true",
                    help="a look, with --shift: at the change the body is born again, its memory empty")
+    p.add_argument("--alike", type=float, default=0.0,
+                   help="this share of the rooms wear the look of another room (no room with a tree among them)")
+    p.add_argument("--anyroom", action="store_true",
+                   help="with --alike: the rooms with a tree may look like another room too")
+    p.add_argument("--noise", type=float, default=0.0,
+                   help="eyes that err: the chance, a tick, that a bit of the look the body sees is wrong")
     p.add_argument("--sizes", type=int, nargs="*", default=[256])
     p.add_argument("--lives", type=int, default=16)
     p.add_argument("--arm", choices=ARMS, default="thinks")
@@ -947,6 +986,10 @@ def main() -> None:
     torch.set_num_threads(a.threads)
     if a.reborn and not a.shift:
         p.error("--reborn is a look at a land that changes: give --shift")
+    if a.anyroom and not a.alike:
+        p.error("--anyroom is of rooms that look alike: give --alike")
+    if a.why and (a.alike or a.noise):
+        p.error("--why looks at a land of rooms all unlike, seen as they are")
     if a.sure and not a.explore:
         p.error("--sure needs the line --explore draws between loud and quiet")
     if (a.cut or a.again) and not a.dreams:
@@ -957,7 +1000,7 @@ def main() -> None:
         p.error("--grow SIZE ... needs --at SHARE ..., one for each")
     if a.grows and not a.most:
         p.error("--grows needs --most, the size the brain may grow to")
-    shape = Land(a.side, a.walls, a.trees, a.ticks, a.shift, a.reborn)
+    shape = Land(a.side, a.walls, a.trees, a.ticks, a.shift, a.reborn, a.alike, a.anyroom, a.noise)
     think = {"depth": a.depth, "budget": a.budget, "slack": a.slack, "imagery": a.imagery, "mumble": a.mumble,
              "curious": a.curious, "keep": a.keep, "explore": a.explore, "sure": a.sure, "wave": a.wave,
              "dreams": a.dreams, "cut": a.cut, "again": a.again,
@@ -967,7 +1010,8 @@ def main() -> None:
     # a land not of the default make is named in every record of it
     ground = ((f".walls{a.walls:g}" if a.walls != 0.3 else "") + (f".trees{a.trees}" if a.trees else "")
               + (f".ticks{a.ticks}" if a.ticks else "") + (f".shift{a.shift:g}" if a.shift else "")
-              + (".reborn" if a.reborn else ""))
+              + (".reborn" if a.reborn else "") + (f".alike{a.alike:g}" if a.alike else "")
+              + (".anyroom" if a.anyroom else "") + (f".noise{a.noise:g}" if a.noise else ""))
     print(f"{shape.side}x{shape.side} rooms ({4 * shape.rooms} ways), {shape.n_trees} trees,"
           f" {shape.life} ticks a life, {a.lives} lives")
     if a.why:

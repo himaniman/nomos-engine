@@ -5,7 +5,7 @@
 Reads `runs/tissue/*/*.world*.json` (one file per genome, land and arm; inside, one result
 per size of brain) and the yardsticks of the same land (`runs/tissue/world*.yardsticks*.json`),
 and writes one row per (genome, land, switches, size). What a record's name says is parsed back
-into columns: the land (side, walls, trees, ticks, shift), the arm, and the switches of thought
+into columns: the land (side, walls, trees, ticks, shift, rooms alike, eyes that err), the arm, and the switches of thought
 (budget, slack, imagery, mumble, curious, explore, sure, keep, fade), the seed of the lands. A column a
 record does not have (older records lack `early`, `thoughts`, `sought`, `meal_ticks`) is left
 empty.
@@ -20,7 +20,7 @@ import os
 import re
 
 NUM = r"(\d+(?:\.\d+)?)"
-DEFAULTS = {"walls": 0.3, "trees": 0, "ticks": 0, "shift": 0.0, "budget": 256, "slack": 0,
+DEFAULTS = {"walls": 0.3, "trees": 0, "ticks": 0, "shift": 0.0, "alike": 0.0, "noise": 0.0, "budget": 256, "slack": 0,
             "mumble": 0.0, "curious": 0.0, "explore": 0.0, "fade": 0.0, "wave": 0.0, "dreams": 0, "depth": 24,
             "grows": 0.0, "most": 0, "pace": 4, "seed": 90_000}
 
@@ -36,7 +36,7 @@ def parse(name: str) -> dict | None:
         return None
     row = {"genome": m["genome"], "side": int(m["side"]), "arm": arm[1]}
     ground, switches = rest[:arm.start()], rest[arm.end():]
-    for key in ("walls", "trees", "ticks", "shift"):
+    for key in ("walls", "trees", "ticks", "shift", "alike", "noise"):
         hit = re.search(rf"\.{key}{NUM}", ground)
         row[key] = float(hit[1]) if hit else DEFAULTS[key]
     for key in ("budget", "slack", "mumble", "curious", "explore", "fade", "wave", "dreams", "depth", "grows",
@@ -44,6 +44,7 @@ def parse(name: str) -> dict | None:
         hit = re.search(rf"\.{key}{NUM}", switches)
         row[key] = float(hit[1]) if hit else DEFAULTS[key]
     row["reborn"] = ".reborn" in ground         # a look: the body born again when the land changed
+    row["anyroom"] = ".anyroom" in ground       # rooms that look alike: those with a tree too
     row["imagery"] = ".imagery" in switches
     row["keep"] = bool(re.search(r"\.keep(?=\.|$)", switches))
     row["sure"] = bool(re.search(r"\.sure(?=\.|$)", switches))

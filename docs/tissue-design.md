@@ -3935,6 +3935,88 @@ What it does not show: anything a brain born big could not do. Growth buys the m
 map sooner. By hand: the counting of surprise, the clock per cell, the doubling, the loudness
 of old wires. Not by hand: what surprises it.
 
+## Senses that are not clean (from 2026-11-25; the largest risk on the road to a world)
+
+Every land so far was a land of rooms all unlike, each seen as it is. A world that is not
+made for the exam has places that look alike, and eyes that err. Everything the brain does in
+a land hangs on a room's look being its name: the map is (a look, a way) to a look, the road
+kept holds "while every room is as a copy said", the wanted room is matched bit for bit.
+
+### Senses, step 1: rooms that look alike, eyes that err. Yardsticks, a look, guesses before the runs
+
+**Two dials of the land**, both off unless asked (`tissue/world.py`; a test holds that the
+land under them is the same: its ways, trees, fruits and the body's dice):
+- `--alike SHARE` (`world.twins`): this share of the rooms wear the look of another room. No
+  room with a tree is among them or among those they look like, unless `--anyroom`.
+- `--noise P`: on every tick each bit of the look the body SEES is wrong with this chance (12
+  bits: at 0.005 a look in 17 is wrong, at 0.02 one in 5, at 0.05 nearly one in 2). The look
+  of the fruit's room it is told is never wrong.
+
+**The yardsticks first** (tables with a perfect memory of what they saw; side 8, the exam's
+lands, 16 lives; `explorer` / `oracle`, born knowing every way; in the clean land 312 / 380):
+
+| | explorer | born knowing |
+|---|---|---|
+| eyes err, 0.005 | 230 | 183 |
+| eyes err, 0.02 | 129 | 75 |
+| eyes err, 0.05 | 32 | 30 |
+| 2 rooms of 64 look like another (0.03) | 247 | 296 |
+| 8 rooms (0.125) | 62 | 64 |
+| 16 rooms (0.25) | 14 | 14 |
+| 8 rooms, those with a tree too | 15 | 10 |
+| 16 rooms, those with a tree too | 3 | 4 (a body with no memory: 7) |
+
+A memory that takes a look for a name is undone by either, and knowing the whole land at
+birth does not help. A look at one life of the one born knowing, 8 rooms alike (scratch
+`twinlook.py`): the table walks out of a room that looks like another, finds itself where
+the map said it would not be, and writes that down, over a way that was right; after tick
+600 there is no road on its map to the room with the fruit for the rest of its life. ONE
+PAIR OF ROOMS ALIKE POISONS A WAY THAT WAS RIGHT, and a perfect memory has no way to doubt.
+With a tree's room among the twins the body stands in a room that looks like the wanted one
+and has no fruit: it does worse than a body with no memory.
+
+**The brain, one life each** (`twice-s0`, 256 cells, copies with seeking, a land of `--seed 2`
+where it eats 260 clean; seen before the guesses): eyes that err at 0.02: 65 meals (the
+explorer there 138), surprised on half its steps to the end (the eyes are wrong on a fifth),
+a thought afresh on 0.65 of the ticks; 8 rooms alike: 23 meals (the explorer 38). THE TISSUE
+IS NO STURDIER THAN A TABLE: under noise it is weaker. I had hoped a memory of patterns would
+clean a wrong bit by itself. It does not, as built: one walk writes a way, a wrong look as
+well as a right one.
+
+**The exam, breadth, no new mechanism** (`out/jobs19.txt`, logs `out/jobs/s1-*`; the control
+genomes, five lineages, side 8, 256 cells, copies with seeking, 16 lives): eyes that err at
+0.005, 0.02, 0.05; 2, 8 and 16 rooms alike; 8 rooms alike, the trees' rooms too. And in the
+two middle lands (noise 0.02; 8 rooms alike): the three parts of doubt (`--explore 0.6 --sure
+--fade 0.0003`), 128 cells and 512 cells (8 lives), 256 dreams mended (8 lives). Guesses:
+- Noise: 0.6-0.75 of the clean life at 0.005, 0.2-0.3 at 0.02, under 0.1 at 0.05; below the
+  explorer of the same land at each.
+- Rooms alike: 0.5-0.7 of the clean life with 2 rooms, 0.07-0.15 with 8, a blind body's with
+  16; the trees' rooms too: under 10 meals and most lives with none in the last third.
+- The parts of doubt: under noise x1.3-2 (a way written once from a wrong look is spoken of
+  quietly and not believed; wires fade); with rooms alike nothing (x0.9-1.1).
+- Size: under noise 512 cells x1.1-1.3 over 256, 128 cells x0.7-0.9: more cells, a cleaner
+  code. With rooms alike no size helps (x0.9-1.1): two rooms with one look are one room to a
+  brain of any size. This is where the user's hope is asked of the senses.
+- Dreams: with rooms alike more than copies (x1.2-2: another road each time, as after a
+  change); under noise less (x0.6-0.9).
+
+No bar: nothing is claimed yet. What the step is for is the next one: a mechanism for each
+(the brain's own word for the room in place of the raw look; a room's name from its look AND
+the way it was come upon), and whether a search asked with twins in its worlds finds a code
+with context in it, where cells could buy more than a map.
+
+### Wave, step 6: a dream that reaches far. Guesses before the runs
+
+Step 5 said where mended dreams lose: trips of 9 steps or more. Two levers that exist
+(`out/jobs19.txt`, logs `out/jobs/w6-*`; mended dreams, the line as in step 5):
+- **Walks twice as long** (`--depth 64`, 256 dreams): the maze (five lineages, 8 lives) and
+  side 12 with 512 cells (`twice-s0`, `twice-s4`, 4 lives). A guess: in the maze 0.70-0.80 of
+  copies on the same lives (at 32 steps 0.56-0.71), far trips straight on 0.6-0.7 (0.44-0.53);
+  at side 12 0.85 (0.78); hops x1.5-2.
+- **Four times the walks** (1024 dreams of 32 steps, the line at 0.6; the maze, two genomes, 8
+  lives). A guess: 0.75-0.85 of copies, hops x3-4: for a hop of thought the longer walk buys
+  more.
+
 (Forgetting step 8, the look `h6-lean` and wave step 1 ran on the VM on 2026-11-21; wave step 2 next.)
 
 ### Forgetting, step 7: doubt by hand in other lands and at a slower fading. Predictions before the runs
@@ -4442,6 +4524,8 @@ dendrite as units with a rule of their own, as the sleep cell was for the gate).
 | wave 3: thinking as dreams (`--dreams`) | done, R1-R3 met on all five lineages. K walks in the dark by ways at random, the soonest to come upon the wanted look gives its road, no list of rooms: 1024 dreams of 32 steps eat 208 / 212 / 212 / 192 / 219 (0.66-0.71 of the life on copies), no life locked; 64 / 256 / 1024 dreams a dial (x1.3-1.4, x1.2). Reach is bought with walks, not with cells |
 | wave 4: dreams mended (`--cut`, `--again`, `--sure` whole) | done, M1-M6 met on all five lineages. Loops cut out of the road, dreaming on with a road in hand, walks that end at what is not known: 256 dreams eat 282 / 291 / 288 / 264 / 291 (0.90-0.94 of the life on copies), each part pays; 64 dreams mended (0.82-0.88) eat more than 1024 as they were; 1024 with the line at 0.6: 0.93-0.99. The line wants to rise with the number of dreams. Dear: 1 500-20 000 hops of thought a tick |
 | wave 5: mended dreams in other lands, at other sizes, with doubt | DONE (2026-11-25), N1 met on all five: with doubt as copies with doubt, and with no fading of wires. Side 12: 0.65-0.80 of copies, the maze 0.56-0.71 (guessed 0.8-0.95, wrong): far trips, a walk's reach. Copies cost 900-1 200 hops a tick (guessed 150-400, wrong). The knee of size as with copies |
+| senses 1: rooms that look alike, eyes that err (`--alike`, `--noise`) | running (2026-11-25): guesses. Yardsticks: a perfect memory is undone by either (8 rooms of 64 alike: explorer 62 of 312; noise 0.02: 129); one life of the brain: no sturdier |
+| wave 6: a dream that reaches far (walks twice as long; four times the walks) | running (2026-11-25): guesses |
 | growth 1: cells in mid-life in a land; a brain that gives itself cells when surprised (`--grow`, `--grows`) | DONE (2026-11-25), H1-H4 met on all five lineages at both sides: it ends as one born big (last third 0.97-1.02), eats 0.84-0.90 of it over the life, x3-40 the brain left small; 256 cells in the land of 256 ways, 512-1024 in the land of 576. Its surprise cannot tell "not yet learnt" from "too small" (the size follows the clock). Buys the map and the map sooner, nothing new |
 | 4b the body's sense asked of a search (`Plan.body`) | one lineage of five finds a use for it (108 links at 256 cells, a quarter of the hand-made dendrites, twice as much at every doubling, one hop deep); B1-B4 missed. The dendrite per way stays by hand |
 

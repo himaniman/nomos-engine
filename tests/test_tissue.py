@@ -1371,3 +1371,47 @@ def test_a_brain_in_a_land_is_given_cells_by_the_clock_or_gives_them_to_itself_w
         assert always["grew"] == [(32, 16), (32 + 64, 32)] and always["cells"] == 32
         most = live(grows=-1.0, most=12)
         assert most["grew"] == [(32, 12)] and most["cells"] == 12
+
+
+@torch.no_grad()
+def test_rooms_may_look_alike_and_eyes_may_err_and_the_land_under_them_is_the_same():
+    from tissue import world
+    shape = world.Land(side=5, ticks=300, alike=0.4)
+    looks, nxt, trees, start = world.land(12, shape, gen(1))
+    like = world.twins(looks, trees, shape, gen(7))
+    worn = [world.key(x) for x in like]
+    changed = [r for r in range(25) if not torch.equal(like[r], looks[r])]
+    assert len(changed) == 10 and len(set(worn)) == 15              # ten rooms wear the look of another
+    assert not set(changed) & set(trees.tolist())                   # no room with a tree among them
+    assert all(worn.count(worn[t]) == 1 for t in trees.tolist())    # and no room looks like a tree's
+    assert all(worn[r] in [world.key(x) for x in looks] for r in changed)
+    assert torch.equal(like, world.twins(looks, trees, shape, gen(7)))
+    anyroom = world.twins(looks, trees, world.Land(side=5, alike=0.9, anyroom=True), gen(7))
+    assert len({world.key(x) for x in anyroom}) == 25 - 22          # 0.9 of 25 rooms, the trees' too
+
+    class Eyes(world.Blind):        # a body that only notes what it is shown and what it is told to want
+        def __init__(self):
+            self.saw, self.told = [], []
+
+        def see(self, look, way):
+            self.saw.append(look)
+
+        def think(self, wanted, gen, trace=None):
+            self.told.append(wanted)
+            return None
+
+    lives = {}
+    for noise in (0.0, 0.1):
+        body = Eyes()
+        lives[noise] = world.live(body, looks, nxt, trees, start, 300, gen(3), fruits=5, noise=noise)
+        lives[noise]["body"] = body
+    clean, erring = lives[0.0]["body"], lives[0.1]["body"]
+    shown = {world.key(x) for x in looks}
+    assert all(world.key(x) in shown for x in clean.saw)            # with no noise a room is seen as it is
+    assert lives[0.0]["meals"] == lives[0.1]["meals"]               # the eyes have dice of their own: the same walk
+    wrong = sum(float((a != b).float().mean()) for a, b in zip(clean.saw, erring.saw)) / len(clean.saw)
+    assert 0.07 < wrong < 0.13                                      # a bit in ten is seen wrong
+    assert all(world.key(x) in shown for x in erring.told)          # what it is told to want is never wrong
+    again = Eyes()
+    world.live(again, looks, nxt, trees, start, 300, gen(3), fruits=5, noise=0.1)
+    assert all(torch.equal(a, b) for a, b in zip(again.saw, erring.saw))

@@ -6534,3 +6534,13 @@ Method. A mishap: `vm.sh push` unpacks the committed records over the VM's, and 
 old base records over the ones a job had rewritten an hour before with their hops. Nothing
 lost but the count in the records (it is in the logs). Pull before pushing while a queue
 rewrites tracked records, or give such runs a name of their own.
+
+Set up next, the same day: SENSES THAT ARE NOT CLEAN, step 1 (`--alike`, `--noise`), with wave
+step 6 beside it (dreams that reach far). The yardsticks were run before anything else and
+say the risk is real: a perfect memory that takes a look for a name eats 62 of 312 when 8
+rooms of 64 look like another, and 129 when a look in five is seen wrong; being born knowing
+the land does not help, because one pair of rooms alike writes a false way over a right one.
+One life of the brain in each land: no sturdier than the table, and under noise weaker. I
+had hoped a memory of patterns would clean a wrong bit by itself. The queue is breadth with
+guesses (three noises, three shares of rooms alike, doubt's parts, sizes, dreams); the
+mechanisms come after it.

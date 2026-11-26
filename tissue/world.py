@@ -200,6 +200,25 @@ def key(look: torch.Tensor) -> int:
     return keys(look.unsqueeze(0))[0]
 
 
+class Trust:
+    """BY HAND, between the eyes and the memory: the look a body said it would see by the way
+    it went, weighed against the look it sees. It counts how often each look was seen. When
+    the two differ by `reach` bits or fewer and the look it said has been seen more often than
+    the look it sees, the body takes what it sees for what it said. `mended`: how often."""
+
+    def __init__(self, reach: int):
+        self.reach, self.count, self.mended = reach, {}, 0
+
+    def __call__(self, look: torch.Tensor, said: int | None) -> torch.Tensor:
+        k = key(look)
+        n = self.count.get(k, 0)
+        self.count[k] = n + 1
+        if said is None or said == k or bin(said ^ k).count("1") > self.reach or self.count.get(said, 0) <= n:
+            return look
+        self.mended += 1
+        return ((torch.tensor(said) >> torch.arange(look.shape[-1])) & 1).float() * 2 - 1
+
+
 class Blind:
     """A body with no memory at all: it never has a plan."""
 
@@ -220,9 +239,12 @@ class Table(Blind):
     out of the room it is in; `far`: and when that room has none, the first way of the
     shortest road it knows to a room that has one. `doubt`: a way it has not gone for this
     many ticks it no longer knows (0: it never forgets): a memory that doubts what it has
-    not met for long."""
+    not met for long. `trust`, BY HAND (`Trust`): what it sees within so many bits of what its
+    map said it would see is taken for that, if that was seen more often."""
 
-    def __init__(self, whole: tuple | None = None, curious: bool = False, far: bool = False, doubt: int = 0):
+    def __init__(self, whole: tuple | None = None, curious: bool = False, far: bool = False, doubt: int = 0,
+                 trust: int = 0):
+        self.trust = Trust(trust) if trust else None
         self.map: dict = {}
         self.at = None
         self.curious, self.far = curious, far
@@ -233,6 +255,8 @@ class Table(Blind):
             self.map = {(ks[r], w): ks[int(nxt[r, w])] for r in range(len(ks)) for w in range(4)}
 
     def see(self, look, way):
+        if self.trust:
+            look = self.trust(look, self.map.get((self.at, way)) if way >= 0 else None)
         now = key(look)
         if way >= 0 and self.at is not None:
             self.map[(self.at, way)] = now
@@ -355,7 +379,9 @@ class Mind(Blind):
                  budget: int = 256, slack: int = 0, imagery: bool = False, mumble: float = 0.0,
                  curious: float = 0.0, keep: bool = False, explore: float = 0.0, sure: bool = False,
                  wave: float = 0.0, dreams: int = 0, cut: bool = False, again: bool = False,
-                 grow: tuple = (), grows: float = 0.0, most: int = 0, pace: int = 4, scaled: bool = True):
+                 grow: tuple = (), grows: float = 0.0, most: int = 0, pace: int = 4, scaled: bool = True,
+                 trust: int = 0):
+        self.trust = Trust(trust) if trust else None    # BY HAND: what it said it would see weighed against what it sees
         if not brain.t.plan.still:
             raise ValueError("a thought needs its wires still: load the genome with still=True")
         if grows and most <= brain.n["I"]:
@@ -412,7 +438,11 @@ class Mind(Blind):
             spent = self.hops
             said = self.hop(self.hop(self.state[0], way)[0], 0)[1][0]
             self.hops = spent
+            if self.trust:
+                look = self.trust(look, key(said))
             self.shocks.append(not bool(((said > 0) == (look > 0)).all()))
+        elif self.trust:
+            self.trust(look, None)
         look = look.unsqueeze(0)
         teach = torch.zeros_like(look) if self.before is None else self.before
         self.state, _ = self.body.tick(self.brain, self.state, look, torch.tensor([way]), teach,
@@ -735,7 +765,8 @@ def body_for(arm: str, model, m: int, looks, nxt, gen, **think):
         return Blind()
     if arm in ("perfect", "seeker", "explorer", "doubter", "oracle"):
         return Table((looks, nxt) if arm == "oracle" else None, curious=arm in ("seeker", "explorer", "doubter"),
-                     far=arm in ("explorer", "doubter"), doubt=think.get("doubt", 0) if arm == "doubter" else 0)
+                     far=arm in ("explorer", "doubter"), doubt=think.get("doubt", 0) if arm == "doubter" else 0,
+                     trust=think.get("trust", 0))
     return Mind(model.grow(m), gen, numb=arm == "numb", **think)
 
 
@@ -929,6 +960,9 @@ def main() -> None:
                    help="with --alike: the rooms with a tree may look like another room too")
     p.add_argument("--noise", type=float, default=0.0,
                    help="eyes that err: the chance, a tick, that a bit of the look the body sees is wrong")
+    p.add_argument("--trust", type=int, default=0,
+                   help="by hand: what the body sees within this many bits of what it said it would see by the way"
+                        " it went is taken for that, if that look was seen more often (the yardsticks too)")
     p.add_argument("--sizes", type=int, nargs="*", default=[256])
     p.add_argument("--lives", type=int, default=16)
     p.add_argument("--arm", choices=ARMS, default="thinks")
@@ -1005,7 +1039,7 @@ def main() -> None:
              "curious": a.curious, "keep": a.keep, "explore": a.explore, "sure": a.sure, "wave": a.wave,
              "dreams": a.dreams, "cut": a.cut, "again": a.again,
              "grow": tuple((round(share * shape.life), size) for share, size in zip(a.at, a.grow)),
-             "grows": a.grows, "most": a.most, "pace": a.pace, "scaled": not a.unscaled}
+             "grows": a.grows, "most": a.most, "pace": a.pace, "scaled": not a.unscaled, "trust": a.trust}
     pilot = "" if a.seed == 90_000 else f".seed{a.seed}"        # not the exam's lands: a look
     # a land not of the default make is named in every record of it
     ground = ((f".walls{a.walls:g}" if a.walls != 0.3 else "") + (f".trees{a.trees}" if a.trees else "")
@@ -1035,13 +1069,14 @@ def main() -> None:
                         f"{sum(r[c] * r['n'] for r in rows) / n:>12.2f}" for c in COLS), flush=True)
         return
     if a.yardsticks:
-        res = {arm: examine(arm, shape, a.lives, seed=a.seed) for arm in YARDSTICKS}
+        res = {arm: examine(arm, shape, a.lives, seed=a.seed, trust=a.trust) for arm in YARDSTICKS}
         if a.doubt:                             # one more, in a file of its own: an explorer that forgets
-            res["doubter"] = examine("doubter", shape, a.lives, seed=a.seed, doubt=a.doubt)
+            res["doubter"] = examine("doubter", shape, a.lives, seed=a.seed, doubt=a.doubt, trust=a.trust)
         for arm, row in res.items():
             print(show(arm, row))
         with open(f"runs/tissue/world{shape.side}{ground}.yardsticks"
-                  + (f".doubt{a.doubt}" if a.doubt else "") + f"{pilot}.json", "w") as f:
+                  + (f".doubt{a.doubt}" if a.doubt else "") + (f".trust{a.trust}" if a.trust else "")
+                  + f"{pilot}.json", "w") as f:
             json.dump(res, f)
     tag = (f".world{shape.side}{ground}.{a.arm}" + (f".slack{a.slack}" if a.slack else "")
            + (".imagery" if a.imagery else "") + (f".mumble{a.mumble:g}" if a.mumble else "")
@@ -1053,7 +1088,7 @@ def main() -> None:
            + (".sure" if a.sure else "") + (".keep" if a.keep else "") + (f".fade{a.fade:g}" if a.fade else "")
            + (f".grow{'-'.join(map(str, a.grow))}at{'-'.join(f'{x:g}' for x in a.at)}" if a.grow else "")
            + (f".grows{a.grows:g}.most{a.most}" + (f".pace{a.pace}" if a.pace != 4 else "") if a.grows else "")
-           + (".unscaled" if a.unscaled else "")
+           + (".unscaled" if a.unscaled else "") + (f".trust{a.trust}" if a.trust else "")
            # sizes other than the default are named too (from 2026-11-16: two runs of one genome at
            # two sizes wrote one file, and the later one took the other's place)
            + ("" if a.sizes == [256] else ".m" + "-".join(map(str, a.sizes))) + pilot)

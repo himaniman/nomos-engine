@@ -914,6 +914,19 @@ pick the same neighbour (see `laws/evolvability_moving.nomos`).
   cells, the brain that gives itself cells under noise. Guesses in the note ("Senses, step
   2"). AFTER IT: a mechanism for noise (what the brain said it would see weighed against
   what it sees), then rooms alike. Scratch: `exam19.py`, `twinlook.py`, `jobs20.py`.
+  SENSES, STEP 3, RUNNING BEHIND IT, NOT COLLECTED: `--trust REACH` (`world.Trust`, BY HAND, in
+  the tables and the brain): the body counts how often it has seen each look; a look within
+  REACH bits of the one it said it would see by the way it went is taken for that one, if
+  that one was seen more often. On the tables it costs nothing in the clean land or in one
+  that changes and takes the explorer from 129 to 228 (reach 1) / 265 (reach 2) at noise 0.02
+  (`runs/tissue/world8*.yardsticks.trust*.json`). One life of the brain: 65 to 126 meals,
+  the last third 90 of 110; it mends as far as its word is right, so the first third is not
+  helped. A memory of looks alone (no word of the brain) FAILED as a ceiling and was taken
+  out: with 12 bits to a look six pairs of rooms differ by a bit. Queue `out/jobs21.txt`,
+  log `out/jobs/queue21.log`, jobs `s3-*`: the pilot (`--seed 1`, reach 1 and 2, noise 0.02),
+  the exam for both reaches (three noises, clean, a land that changes, 128 / 512 cells, the
+  grower). TO COLLECT: the pilot first and the written rule, then bars T1-T5 (note: "Senses,
+  step 3"). Scratch: `trustlook.py`, `jobs21.py`.
   FORGETTING BY HAND, a pilot only: `Plan.fade` / `--fade F` (wires lose a share of themselves
   on every tick seen; off unless asked) makes the brain WRONG about a way before it makes it
   quiet (one life: 234 meals to 163 at 0.001). Fading alone is not doubt; doubt needs the cell

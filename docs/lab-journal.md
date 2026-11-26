@@ -6569,3 +6569,13 @@ Senses step 1 and wave step 6 were done when the user called.
 Set up next: what size buys under noise up to 2048 cells, at three noises, and the brain that
 gives itself cells in a noisy land (its surprise never falls there, so it should go to its
 cap: for once the right thing). Then a mechanism for noise.
+
+The same day, a mechanism for noise, built on the tables first. A memory of looks alone (take
+a look for a near one seen far more often) failed as a ceiling and cost a third of a clean
+life: 12 bits to a look is a crowded code, six pairs of rooms in a land differ by a bit. What
+works is the body's own word: `--trust`, a look within a bit or two of the one it said it
+would see by the way it went is taken for that one, if that one has been seen more often. On
+the tables nothing is lost clean and the explorer goes from 129 to 228-265 at noise 0.02. One
+life of the brain: 65 to 126, and 90 in the last third; it mends only as far as its word is
+right, which under noise is late. Queued with a pilot, a rule and bars T1-T5 behind the
+sizes.

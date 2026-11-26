@@ -1415,3 +1415,33 @@ def test_rooms_may_look_alike_and_eyes_may_err_and_the_land_under_them_is_the_sa
     again = Eyes()
     world.live(again, looks, nxt, trees, start, 300, gen(3), fruits=5, noise=0.1)
     assert all(torch.equal(a, b) for a, b in zip(again.saw, erring.saw))
+
+
+@torch.no_grad()
+def test_what_a_body_said_it_would_see_is_weighed_against_what_it_sees():
+    from tissue import world
+    look = lambda k: ((torch.tensor(k) >> torch.arange(12)) & 1).float() * 2 - 1
+    trust = world.Trust(1)
+    home, near, far = 0b101, 0b100, 0b010
+    for _ in range(3):
+        assert world.key(trust(look(home), None)) == home           # seen three times, nothing said
+    assert world.key(trust(look(near), home)) == home               # a bit off what it said, never seen: what it said
+    assert world.key(trust(look(far), home)) == far                 # three bits off: what it sees
+    assert trust.mended == 1 and trust.count == {home: 3, near: 1, far: 1}
+    for _ in range(3):
+        trust(look(near), None)
+    assert world.key(trust(look(near), home)) == near               # seen as often as what it said: what it sees
+    assert world.key(trust(look(home), near)) == near and trust.mended == 2      # and now the other is seen more often
+
+    shape = world.Land(side=5, ticks=600, noise=0.03)
+    looks, nxt, trees, start = world.land(12, shape, gen(1))
+    lives = {}
+    for reach in (0, 1):
+        body = world.body_for("explorer", None, 0, looks, nxt, gen(2), trust=reach)
+        lives[reach] = world.live(body, looks, nxt, trees, start, 600, gen(3), fruits=5, noise=0.03)
+        assert (body.trust is None) == (reach == 0)
+    assert lives[1]["body"].trust.mended > 20
+    assert len(lives[1]["meals"]) > len(lives[0]["meals"])         # a perfect memory under noise eats more with it
+    clean = [world.live(world.body_for("explorer", None, 0, looks, nxt, gen(2), trust=reach), looks, nxt, trees, start,
+                        600, gen(3), fruits=5)["meals"] for reach in (0, 1)]
+    assert clean[0] == clean[1]                                     # and where the eyes do not err, the same life

@@ -4005,6 +4005,63 @@ No bar: nothing is claimed yet. What the step is for is the next one: a mechanis
 the way it was come upon), and whether a search asked with twins in its worlds finds a code
 with context in it, where cells could buy more than a map.
 
+**Outcome (2026-11-26; scratch `exam19.py`; meals a life, five lineages; the clean life 305 /
+309 / 307 / 292 / 310).**
+
+| the land | the brain, 256 cells | of its clean life | explorer / born knowing |
+|---|---|---|---|
+| eyes err, 0.005 | 242 / 253 / 251 / 230 / 252 | 0.79-0.82 | 230 / 183 |
+| eyes err, 0.02 | 105 / 125 / 114 / 95 / 117 | 0.32-0.40 | 129 / 75 |
+| eyes err, 0.05 | 16 / 18 / 19 / 15 / 21 | 0.05-0.07 | 32 / 30 |
+| 2 rooms alike | 233 / 238 / 241 / 225 / 240 | 0.76-0.79 | 247 / 296 |
+| 8 rooms alike | 61 / 63 / 62 / 63 / 60 | 0.19-0.21 | 62 / 64 |
+| 16 rooms alike | 16 / 16 / 16 / 17 / 15 | 0.05-0.06 | 14 / 14 |
+| 8 alike, the trees' rooms too | 12 / 10 / 12 / 11 / 10 | 0.03-0.04 | 15 / 10 |
+
+- **Noise.** My guesses were too low at 0.005 (0.6-0.75) and at 0.02 (0.2-0.3), right at 0.05.
+  "Below the explorer at each" is WRONG at 0.005 (the brain is above it on four lineages) and
+  right at 0.02 by a little. Where it loses is the far trip: at 0.02, of trips of 9 steps or
+  more in the last third 0.02-0.04 go straight (clean: 0.92-0.98), a thought afresh on 0.66 of
+  the ticks (clean 0.25), 4 000-4 700 hops a tick; of the ways gone 0.87-0.90 are said right
+  at the end (clean 0.99); the brain is surprised on half its steps to the end. No life locks.
+- **Rooms alike.** A little better than guessed, at the explorer's level, and THE LIVES ARE OF
+  TWO KINDS: with 2 rooms alike one lineage's 16 lives are 9, 29, 38 and then 197 to 394 (a
+  life is ruined or untouched: one life in 16 locked on every lineage); with 8 alike, 7 to 75
+  and then 272, 344. With a tree's room among the twins 11-15 lives of 16 eat nothing in the
+  last third.
+- **The parts of doubt** (the line at 0.6, quiet words not believed, wires that fade): under
+  noise x0.49-0.70, MY GUESS (x1.3-2) WAS WRONG: they make it worse; with rooms alike
+  x0.98-1.11, nothing, as guessed.
+- **SIZE, THE FINDING OF THE STEP.** With rooms alike no size helps, as guessed (128 cells
+  x0.77-1.04, 512 cells x0.93-0.97 of 256 on the same lives). Under noise at 0.02 SIZE PAYS AS
+  IT NEVER DID IN A CLEAN LAND: 128 cells 41 / 56 / 37 / 34 / 46, 256 cells 105 / 125 / 114 /
+  95 / 117, 512 cells 162 / 186 / 160 / 148 / 172 (8 lives): x2.2-3.1 and then x1.28-1.47 a
+  doubling (clean: x1.14-1.24, then x1.03-1.04). Of the clean life at the same size: 0.14-0.21,
+  0.32-0.40, 0.47-0.56. Ways gone said right at the end: 0.70-0.72, 0.87-0.90, 0.92. I had
+  guessed x1.1-1.3 for 512 cells and x0.7-0.9 for 128: the direction right, the size of it
+  wrong both ways. Why, a guess to be looked at: every wrong look is a room that is not there,
+  with a way written to it; a fifth of 2 560 ticks is 560 such rooms on top of the land's 64,
+  and what holds them without losing the true ways is cells.
+- **Dreams**: under noise x0.81-1.01 of copies (guessed 0.6-0.9), with rooms alike x0.72-0.96
+  (guessed x1.2-2, WRONG: another road each time does not help when the map itself is wrong).
+
+### Senses, step 2: what size buys when eyes err. Guesses before the runs
+
+The first place in a land where cells buy more past the knee. Breadth, no new mechanism
+(`out/jobs20.txt`, logs `out/jobs/s2-*`; the control genomes, side 8, copies with seeking):
+- **Noise 0.02**: 1024 cells (five lineages, 8 lives) and 2048 cells (`twice-s0`, `twice-s4`,
+  4 lives). A guess: 1024 cells x1.15-1.3 over 512 (0.6-0.7 of the clean life), 2048 x1.05-1.15
+  more: it flattens once the map holds every room that is not there, and what is left is the
+  road dropped at every wrong look (far trips still under 0.3 straight).
+- **Noise 0.005 and 0.05**, 128, 512 and 1024 cells (8 lives; at 0.05 the 1024 on two genomes).
+  A guess: at 0.005, 0.5-0.6 / 0.88-0.92 / 0.90-0.95 of the clean life at the same size; at
+  0.05, 512 cells x2-3 over 256 and 1024 cells x1.5 more.
+- **The clean land at 1024 cells** (8 lives), for the ratios. A guess: x1.01-1.03 over 512.
+- **A brain that gives itself cells, under noise 0.02** (born with 64, `--grows 0.3 --most 1024
+  --pace 2`, 8 lives): its surprise never falls under a half there, so it goes to its cap in
+  every life; here that is right, since size pays. A guess: 1024 cells in every life, 0.8-0.9
+  of the brain born with 1024 in the same land.
+
 ### Wave, step 6: a dream that reaches far. Guesses before the runs
 
 Step 5 said where mended dreams lose: trips of 9 steps or more. Two levers that exist
@@ -4016,6 +4073,18 @@ Step 5 said where mended dreams lose: trips of 9 steps or more. Two levers that 
 - **Four times the walks** (1024 dreams of 32 steps, the line at 0.6; the maze, two genomes, 8
   lives). A guess: 0.75-0.85 of copies, hops x3-4: for a hop of thought the longer walk buys
   more.
+
+**Outcome (2026-11-26).** All guesses near; the longer walk is the better lever.
+- The maze, walks of 64 steps (8 lives): 158 / 170 / 165 / 132 / 166, 0.81 / 0.83 / 0.86 /
+  0.72 / 0.88 of copies on the same lives (guessed 0.70-0.80), x1.17-1.29 over walks of 32;
+  far trips straight on 0.58-0.69 (0.44-0.53), at 1.17-1.43 steps for a step of the shortest
+  road (1.46-1.90); hops x1.3-1.4 (guessed x1.5-2), 12 500-15 000 a tick. No life locked.
+- The maze, 1024 dreams of 32 steps (two genomes): 140 and 157, 0.72 and 0.83 of copies, at
+  35 000-38 000 hops a tick: less than the walks of 64 steps (158 and 166) at three times the
+  price.
+- Side 12, walks of 64 steps (two genomes, 4 lives): 374 and 400, 0.86 and 0.88 of copies
+  (0.79 and 0.81 with 32 steps on the same lives); far trips are no more often straight
+  (0.43, 0.47) but shorter (1.26 and 1.23 steps for a step, from 1.51 and 1.43).
 
 (Forgetting step 8, the look `h6-lean` and wave step 1 ran on the VM on 2026-11-21; wave step 2 next.)
 
@@ -4350,6 +4419,14 @@ side 8.
    follows the clock), and it buys nothing a brain born big lacks. Up to two ways a cell size
    buys how SOON a land is learnt (a brain of 512 cells learns the land of 1024 ways whole,
    late). Old wires made louder at a growth keep a good map and hold on to a bad one.
+15. SENSES THAT ARE NOT CLEAN ("Senses, step 1"). A memory that takes a look for a name is
+   undone by rooms that look alike and by eyes that err, a table and the brain alike: 8 rooms
+   of 64 alike, 0.2 of the clean life (lives are ruined or untouched); a look in five seen
+   wrong, 0.32-0.40; no life locks under noise, most lock when a tree's room has a twin. The
+   parts of doubt do not help (under noise they harm). With rooms alike no size helps. UNDER
+   NOISE SIZE PAYS AS NOWHERE ELSE IN A LAND: 128 / 256 / 512 cells eat 0.14-0.21 / 0.32-0.40 /
+   0.47-0.56 of their clean lives (x2.2-3.1, then x1.28-1.47 a doubling, where the clean land
+   gives x1.03).
 
 **What is still by hand in the world**, with what it carries: a dendrite per way (the body's
 sense; a search found a weak stand-in on one lineage of five, 4b); no learning in thought
@@ -4379,8 +4456,10 @@ wanting to know, forgetting beside it, a thought as a wave later.
 - A brain that grows in its land (14 above): done by hand, bars met. Open: a sign that tells
   "still learning" from "too small" (surprise that no longer falls); growth past 1024 cells
   (a card); what would make new cells buy more than the map.
-- Senses that are not clean, NEXT (the largest risk on the road to a world that is not a
-  maze of rooms all unlike): rooms that look alike, eyes that err.
+- Senses that are not clean (15 above): measured, no mechanism yet. RUNNING (2026-11-26):
+  what size buys under noise, to 2048 cells. Then a mechanism for each: for noise, what the
+  brain said it would see weighed against what it sees; for rooms alike, a room named by more
+  than its look (what the genome's 12 bits of sense cannot carry: a search, or a second code).
 - Thinking into tissue: the procedure is now the largest hand-made part and the most
   load-bearing; what a brain without copies can do was asked once (5b-5d) on 32 rooms.
 - The will into the brain: a fruit's look learned rather than told (hunger, reward).
@@ -4524,8 +4603,9 @@ dendrite as units with a rule of their own, as the sleep cell was for the gate).
 | wave 3: thinking as dreams (`--dreams`) | done, R1-R3 met on all five lineages. K walks in the dark by ways at random, the soonest to come upon the wanted look gives its road, no list of rooms: 1024 dreams of 32 steps eat 208 / 212 / 212 / 192 / 219 (0.66-0.71 of the life on copies), no life locked; 64 / 256 / 1024 dreams a dial (x1.3-1.4, x1.2). Reach is bought with walks, not with cells |
 | wave 4: dreams mended (`--cut`, `--again`, `--sure` whole) | done, M1-M6 met on all five lineages. Loops cut out of the road, dreaming on with a road in hand, walks that end at what is not known: 256 dreams eat 282 / 291 / 288 / 264 / 291 (0.90-0.94 of the life on copies), each part pays; 64 dreams mended (0.82-0.88) eat more than 1024 as they were; 1024 with the line at 0.6: 0.93-0.99. The line wants to rise with the number of dreams. Dear: 1 500-20 000 hops of thought a tick |
 | wave 5: mended dreams in other lands, at other sizes, with doubt | DONE (2026-11-25), N1 met on all five: with doubt as copies with doubt, and with no fading of wires. Side 12: 0.65-0.80 of copies, the maze 0.56-0.71 (guessed 0.8-0.95, wrong): far trips, a walk's reach. Copies cost 900-1 200 hops a tick (guessed 150-400, wrong). The knee of size as with copies |
-| senses 1: rooms that look alike, eyes that err (`--alike`, `--noise`) | running (2026-11-25): guesses. Yardsticks: a perfect memory is undone by either (8 rooms of 64 alike: explorer 62 of 312; noise 0.02: 129); one life of the brain: no sturdier |
-| wave 6: a dream that reaches far (walks twice as long; four times the walks) | running (2026-11-25): guesses |
+| senses 1: rooms that look alike, eyes that err (`--alike`, `--noise`) | DONE (2026-11-26), breadth: the brain is undone as a table is (8 rooms of 64 alike: 0.2 of the clean life; noise 0.02: 0.32-0.40); doubt's parts harm under noise (guessed a help); with rooms alike no size helps; UNDER NOISE SIZE PAYS (128 / 256 / 512 cells: 0.14-0.21 / 0.32-0.40 / 0.47-0.56 of the clean life) |
+| wave 6: a dream that reaches far (walks twice as long; four times the walks) | DONE (2026-11-26): walks of 64 steps, the maze 0.72-0.88 of copies (from 0.56-0.71), side 12 0.86-0.88 (0.79-0.81), hops x1.3-1.4; four times the walks buy less at three times the price |
+| senses 2: what size buys when eyes err (to 2048 cells; the grower under noise) | running (2026-11-26): guesses |
 | growth 1: cells in mid-life in a land; a brain that gives itself cells when surprised (`--grow`, `--grows`) | DONE (2026-11-25), H1-H4 met on all five lineages at both sides: it ends as one born big (last third 0.97-1.02), eats 0.84-0.90 of it over the life, x3-40 the brain left small; 256 cells in the land of 256 ways, 512-1024 in the land of 576. Its surprise cannot tell "not yet learnt" from "too small" (the size follows the clock). Buys the map and the map sooner, nothing new |
 | 4b the body's sense asked of a search (`Plan.body`) | one lineage of five finds a use for it (108 links at 256 cells, a quarter of the hand-made dendrites, twice as much at every doubling, one hop deep); B1-B4 missed. The dendrite per way stays by hand |
 

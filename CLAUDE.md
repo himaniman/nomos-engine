@@ -893,21 +893,27 @@ pick the same neighbour (see `laws/evolvability_moving.nomos`).
   the grower 398-448; a brain with two ways a cell learns the whole land, only later: UP TO
   TWO WAYS A CELL SIZE BUYS HOW SOON A LAND IS LEARNT. Scratch: `exam17.py`, `pilot18.py`,
   `exam18.py`, `growlook.py`.
-  SENSES THAT ARE NOT CLEAN, STEP 1, AND WAVE STEP 6, RUNNING ON THE VM, NOT COLLECTED (started
-  2026-11-25 evening local, about 16 hours): queue `out/jobs19.txt`, log `out/jobs/queue19.log`,
-  jobs `s1-*` and `w6-*`. New dials of the land, off unless asked: `--alike SHARE` (rooms that
-  wear the look of another room, `world.twins`; `--anyroom`: the trees' rooms too) and
-  `--noise P` (each bit of the look SEEN is wrong on a tick with this chance). Yardsticks
-  (`runs/tissue/world8.alike*.yardsticks.json`, `world8.noise*`): a perfect memory that takes
-  a look for a name is undone by either (explorer 312 clean; 8 rooms of 64 alike: 62; noise
-  0.02: 129; born knowing does not help: one pair of rooms alike poisons a way that was
-  right). One life of the brain: noise 0.02, 65 meals of 260; 8 rooms alike, 23: NO STURDIER
-  THAN A TABLE. The queue: three noises, three shares of rooms alike, the trees' rooms too;
-  in the two middle lands the parts of doubt, 128 / 512 cells, mended dreams; wave 6: dreams
-  of 64 steps and 1024 dreams in the maze, 64 steps at side 12. Guesses in the note ("Senses,
-  step 1", "Wave, step 6"); no bars. AFTER IT: a mechanism for each (the brain's own word for
-  the room in place of the raw look; a room named by its look and the way it was come upon),
-  and a search asked with twins in its worlds. Scratch: `twinlook.py`, `jobs19.py`.
+  SENSES THAT ARE NOT CLEAN, STEP 1 DONE (2026-11-26; note: "Senses that are not clean"). New
+  dials of the land, off unless asked: `--alike SHARE` (rooms that wear the look of another
+  room, `world.twins`; `--anyroom`: the trees' rooms too) and `--noise P` (each bit of the
+  look SEEN is wrong on a tick with this chance). A memory that takes a look for a name is
+  undone by either, a table (`runs/tissue/world8.alike*.yardsticks.json`, `world8.noise*`) and
+  the brain alike: noise 0.005 / 0.02 / 0.05: 0.79-0.82 / 0.32-0.40 / 0.05-0.07 of the clean
+  life (explorer 230 / 129 / 32 of 312); 2 / 8 / 16 rooms of 64 alike: 0.76-0.79 / 0.19-0.21 /
+  0.05 (a life is ruined or untouched); a tree's room among the twins: most lives lock. Under
+  noise far trips are lost (9+ steps straight 0.02-0.04), no life locks. The parts of doubt
+  HARM under noise (x0.49-0.70; I guessed a help), do nothing with rooms alike; dreams no
+  better than copies. With rooms alike no size helps. UNDER NOISE SIZE PAYS AS NOWHERE ELSE:
+  128 / 256 / 512 cells eat 34-56 / 95-125 / 148-186 at noise 0.02 (x2.2-3.1, then x1.28-1.47 a
+  doubling; clean x1.03). WAVE STEP 6 DONE: walks of 64 steps reach farther (the maze
+  0.72-0.88 of copies from 0.56-0.71, side 12 0.86-0.88, hops x1.3-1.4); four times the walks
+  buy less at three times the price.
+  SENSES, STEP 2, RUNNING ON THE VM, NOT COLLECTED (started 2026-11-26 evening local): queue
+  `out/jobs20.txt`, log `out/jobs/queue20.log`, jobs `s2-*`: what size buys under noise (0.02:
+  1024 cells, 2048 on two genomes; 0.005 and 0.05: 128, 512, 1024), the clean land at 1024
+  cells, the brain that gives itself cells under noise. Guesses in the note ("Senses, step
+  2"). AFTER IT: a mechanism for noise (what the brain said it would see weighed against
+  what it sees), then rooms alike. Scratch: `exam19.py`, `twinlook.py`, `jobs20.py`.
   FORGETTING BY HAND, a pilot only: `Plan.fade` / `--fade F` (wires lose a share of themselves
   on every tick seen; off unless asked) makes the brain WRONG about a way before it makes it
   quiet (one life: 234 meals to 163 at 0.001). Fading alone is not doubt; doubt needs the cell

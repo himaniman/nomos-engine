@@ -6544,3 +6544,28 @@ One life of the brain in each land: no sturdier than the table, and under noise 
 had hoped a memory of patterns would clean a wrong bit by itself. The queue is breadth with
 guesses (three noises, three shares of rooms alike, doubt's parts, sizes, dreams); the
 mechanisms come after it.
+
+## 2026-11-26 — senses that are not clean undo the brain as they undo a table; under noise, and only there, size pays past the knee; a dream of longer walks reaches farther
+
+Senses step 1 and wave step 6 were done when the user called.
+
+- Eyes that err (each bit of the look seen wrong with a chance): at 0.005 the brain eats
+  0.79-0.82 of its clean life, at 0.02 0.32-0.40, at 0.05 0.05-0.07. No life locks; what goes
+  is the far trip (9 steps or more: 0.02-0.04 straight at 0.02) and the thought is afresh on
+  two ticks in three. I had guessed lower at the two milder noises.
+- Rooms that look alike: 2 of 64, 0.76-0.79 of the clean life; 8, 0.2; 16, a twentieth. A
+  life is ruined or untouched. A tree's room among the twins locks most lives.
+- The parts of doubt, which I guessed would help under noise, harm (x0.49-0.70). Dreams are
+  no better than copies in either land (I guessed better with rooms alike).
+- THE FINDING: under noise 0.02 a brain of 128 / 256 / 512 cells eats 34-56 / 95-125 / 148-186
+  meals: x2.2-3.1 and x1.28-1.47 a doubling, where the clean land gives x1.14-1.24 and x1.03.
+  With rooms alike no size helps. A guess at why: a wrong look is a room that is not there
+  with a way written to it, hundreds of them a life, and cells are what holds them beside the
+  true ways. This is the first place in a land where the user's lever, size, keeps paying.
+- Wave step 6: walks of 64 steps take the maze from 0.56-0.71 to 0.72-0.88 of copies and side
+  12 from 0.79-0.81 to 0.86-0.88, for 1.3-1.4 times the hops; four times the walks buy less
+  at three times the price.
+
+Set up next: what size buys under noise up to 2048 cells, at three noises, and the brain that
+gives itself cells in a noisy land (its surprise never falls there, so it should go to its
+cap: for once the right thing). Then a mechanism for noise.

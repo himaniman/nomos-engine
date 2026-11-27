@@ -4062,6 +4062,30 @@ The first place in a land where cells buy more past the knee. Breadth, no new me
   every life; here that is right, since size pays. A guess: 1024 cells in every life, 0.8-0.9
   of the brain born with 1024 in the same land.
 
+**Outcome (2026-11-27; scratch `exam20.py`; meals a life on the same 8 lives, five lineages,
+and of the clean life at the same size).**
+
+| cells | clean | noise 0.005 | noise 0.02 | noise 0.05 |
+|---|---|---|---|---|
+| 128 | 246-281 | 159-195 (0.65-0.70) | 38-72 (0.15-0.26) | 11-14 (0.04-0.06) |
+| 256 | 303-318 | 242-263 (0.80-0.83) | 100-138 (0.33-0.43) | 16-24 (0.05-0.08) |
+| 512 | 316-330 | 282-291 (0.87-0.89) | 148-186 (0.47-0.56) | 24-39 (0.07-0.12) |
+| 1024 | 321-328 | 284-302 (0.88-0.93) | 174-210 (0.54-0.64) | 44, 56 (0.13, 0.17; two genomes) |
+| 2048 | | | 190, 212 (two genomes, 4 lives) | |
+
+- The guesses were near: at noise 0.02, 1024 cells x1.12-1.25 over 512 and 2048 cells x0.98
+  and x1.16 over 1024: it flattens at about 0.6 of the clean life, and far trips stay rare
+  (0.12-0.18 straight at 1024 cells). At 0.005 it flattens by 512 cells at 0.9. At 0.05 it
+  does not flatten yet: x1.4-1.9, x1.4-1.9, x1.4-1.7 a doubling to 1024 cells. The clean land
+  at 1024 cells: x0.99-1.02 over 512.
+- SIZE BUYS BACK A PART OF WHAT NOISE TAKES, AND THE MORE NOISE THE LONGER IT GOES ON PAYING;
+  it does not buy the far trip. What does is a road that holds through a wrong look (step 3).
+- The brain that gives itself cells, under noise 0.02: 1024 cells in all 40 lives, as guessed
+  (its surprise is 0.48 at the end); 122 / 141 / 134 / 104 / 132 meals, 0.60-0.68 of the
+  brain born with 1024 there (MY GUESS, 0.8-0.9, WAS WRONG: under noise a small young brain
+  learns little, and the old wires made louder keep what it learnt wrong), 0.78-0.91 of it in
+  the last third.
+
 ### Senses, step 3: what the brain said it would see, weighed against what it sees. Two ceilings by hand, a look, a pilot, bars
 
 Built on the tables first, where a life takes a second (the method of rung 2: the ceiling by
@@ -4131,6 +4155,73 @@ T4, T5 met. Size with trust: 512 cells still x1.2-1.4 over 256 at noise 0.02 (th
 is where cells help); the first third stays under a third of the clean first third. The
 brain that gives itself cells: with trust its surprise falls, so it stops short of its cap in
 some lives (a guess: half of them).
+
+**The pilot's outcome and the pick (2026-11-27; scratch `exam21.py pilot`).** Reach 1: 212.6
+and 213.8 meals; reach 2: 203.0 and 235.4; the means 213 and 219, within 3%: **the rule picks
+reach 1**, as predicted.
+
+**The exam's outcome (16 lives, five lineages). T1-T4 MET, T5 MISSED.**
+
+| | without | trust 1 (the pick) | trust 2 |
+|---|---|---|---|
+| noise 0.005 | 242 / 253 / 251 / 230 / 252 | 280 / 285 / 277 / 269 / 288 | 272 / 243 / 271 / 271 / 284 |
+| noise 0.02 | 105 / 125 / 114 / 95 / 117 | 203 / 223 / 208 / 185 / 206 | 231 / 240 / 205 / 187 / 208 |
+| noise 0.05 | 16 / 18 / 19 / 15 / 21 | 27 / 35 / 33 / 29 / 29 | 48 / 88 / 65 / 53 / 71 |
+| the clean land | 305 / 309 / 307 / 292 / 310 | 280 / 300 / 304 / 287 / 303 | 278 / 306 / 299 / 270 / 288 |
+| half the walls moved: the half-life after | 72 / 85 / 79 / 79 / 91 | 65 / 81 / 87 / 79 / 76 | 76 / 82 / 69 / 80 / 72 |
+
+- **T1 met on all five**: at noise 0.02 x1.93 / 1.79 / 1.83 / 1.95 / 1.77; 78 lives of 80 eat
+  more. 0.63-0.72 of the clean life; far trips straight on 0.44-0.55 (without: 0.02-0.04).
+- **T2 met on all five** (I had it open): the last third 95 / 101 / 97 / 93 / 90, 0.72-0.81
+  of the clean life's. The first third is 0.39-0.42 of the clean one (I guessed under a
+  third): the young brain is what is left.
+- **T3 met on four, by a hair**: 0.918 / 0.971 / 0.991 / 0.983 / 0.978 of the clean life. The
+  cost is a few ruined lives (one of 248 meals fewer, one of 116), not a tax on all.
+- **T4 met**: no life of 80 locked at noise 0.02.
+- **T5 MISSED** (I predicted met; the tables had shown no cost): 0.906 / 0.954 / 1.103 / 0.994
+  / 0.838 of the brain without it in the half-life after the change, three lineages of five;
+  9 lives of 80 locked against 8. Why the brain pays where a table does not, a guess: the
+  brain's word is sometimes a room one bit from the true one (53 pairs of rooms in the look's
+  land lie within two bits of each other), and trust then takes the true look for that
+  neighbour: it makes twins of near-twins. With 12 bits to a look, trusting has a price.
+- At noise 0.05 reach 1 is too short (x1.4-1.9) and reach 2 gives x3.0-4.9: two bits wrong at
+  once are common there. At 0.005: 0.90-0.93 of the clean life.
+- Sizes with trust 1 at noise 0.02: 128 cells 112 / 132 / 119 / 90 / 129 (x2.4-3.2 over
+  without), 512 cells 260 / 272 / 240 / 247 / 266 (x1.46-1.67 over without, x1.13-1.22 over
+  256 cells with trust, 0.74-0.82 of the clean life at 512). Size and trust add up.
+- The brain that gives itself cells, with trust: it stops at 512 cells in ALL 40 lives (I
+  guessed half), since its surprise now falls (0.10 at the end), and eats 205 / 210 / 200 /
+  185 / 216 against 122 / 141 / 134 / 104 / 132 without trust, where it went to 1024.
+
+### Senses, step 4: a wider eye. A look, then guesses before the runs
+
+What the last three steps kept running into is the eye: 12 bits to a look, so that rooms lie
+a bit or two apart and one wrong bit is another room. No world has so poor a sense. And the
+genome need not be searched again for a richer one: the innate wires from the senses are
+scaled by the number of their sources, so a brain can be grown with any number of sensory
+and output cells (`Grown` takes the counts).
+
+**`--eye BITS`** (`world.wide`, `Land.eye`; off unless asked): the rooms of the same land
+(its ways, trees, fruits as before) are given looks of BITS bits at random, and the brain is
+grown with as many sensory and output cells. Nothing is searched again.
+
+**One life each, seen before the guesses** (`twice-s0`, 256 cells, the land of `--seed 2`,
+copies with seeking; scratch `wide.py`): the clean land with 12 / 24 / 48 bits: 260 / 290 /
+287 meals: THE SAME GENOME TAKES AN EYE FOUR TIMES AS WIDE AND EATS MORE (no pair of rooms
+within two bits of each other, against 53 pairs at 12 bits). With 48 bits and noise 0.02 a
+bit (0.62 of the looks have a wrong bit): 40 meals without trust; with trust reaching 4 bits
+151, by thirds 10 / 39 / 102, its surprise 0.00 at the end.
+
+**The exam, breadth** (`out/jobs22.txt`, logs `out/jobs/s4-*`; five lineages, side 8, 256
+cells, copies with seeking, 16 lives where the eyes do not err and 8 where they do). Guesses:
+- The clean land with 24 and 48 bits: x1.0-1.1 of the life with 12.
+- 48 bits, noise 0.02: without trust 0.1-0.2 of the clean life; trust 4: 0.5-0.6, the last
+  third 0.8 or more of the clean one; trust 2: 0.3-0.4; trust 6 as trust 4.
+- 48 bits, trust 4, where the eyes do not err: no cost (0.99 or more), and none in a land
+  that changes (0.97-1.03 of the brain without it in the half-life after): no near-twins.
+- 48 bits, noise 0.05 (0.91 of the looks wrong): trust 6 0.3-0.4 of the clean life, trust 8
+  the same. 24 bits, noise 0.02, trust 3: 0.5-0.6.
+- 48 bits, noise 0.02, trust 4: 512 cells x1.2-1.3 over 256, 128 cells x0.5.
 
 ### Wave, step 6: a dream that reaches far. Guesses before the runs
 
@@ -4497,6 +4588,15 @@ side 8.
    NOISE SIZE PAYS AS NOWHERE ELSE IN A LAND: 128 / 256 / 512 cells eat 0.14-0.21 / 0.32-0.40 /
    0.47-0.56 of their clean lives (x2.2-3.1, then x1.28-1.47 a doubling, where the clean land
    gives x1.03).
+16. WHAT WAS FOUND FOR NOISE ("Senses", steps 2 and 3). Size buys back a part of what noise
+   takes and the more noise the longer it pays (noise 0.02: 0.15-0.26 / 0.33-0.43 / 0.47-0.56
+   / 0.54-0.64 of the clean life at 128 / 256 / 512 / 1024 cells, flat by 2048), never the far
+   trip. `--trust` (by hand: the look the brain said it would see by the way it went wins
+   over a look a bit off it, if seen more often) doubles a life at noise 0.02 (0.63-0.72 of
+   the clean life, the last third 0.72-0.81) and adds to size; it costs 1-8% where the eyes
+   do not err and more in a land that changes, because 12 bits to a look put rooms a bit or
+   two apart. The same genome takes an eye of 24 or 48 bits with nothing searched again (one
+   life: more meals than with 12).
 
 **What is still by hand in the world**, with what it carries: a dendrite per way (the body's
 sense; a search found a weak stand-in on one lineage of five, 4b); no learning in thought
@@ -4526,10 +4626,12 @@ wanting to know, forgetting beside it, a thought as a wave later.
 - A brain that grows in its land (14 above): done by hand, bars met. Open: a sign that tells
   "still learning" from "too small" (surprise that no longer falls); growth past 1024 cells
   (a card); what would make new cells buy more than the map.
-- Senses that are not clean (15 above): measured, no mechanism yet. RUNNING (2026-11-26):
-  what size buys under noise, to 2048 cells. Then a mechanism for each: for noise, what the
-  brain said it would see weighed against what it sees; for rooms alike, a room named by more
-  than its look (what the genome's 12 bits of sense cannot carry: a search, or a second code).
+- Senses that are not clean (15, 16 above): noise has a first mechanism by hand (`--trust`)
+  and size helps; RUNNING (2026-11-27): a wider eye (`--eye 48`), where noise should be
+  cleanable at no cost. Then: the cleaner into tissue (rung 0's associative memory before
+  the map); rooms alike (a room named by more than its look); and toward a body in a real
+  world: senses that are numbers and not bits, places that are not rooms, a tick that is a
+  step from place to place and not a turn of the motor loop.
 - Thinking into tissue: the procedure is now the largest hand-made part and the most
   load-bearing; what a brain without copies can do was asked once (5b-5d) on 32 rooms.
 - The will into the brain: a fruit's look learned rather than told (hunger, reward).
@@ -4675,8 +4777,9 @@ dendrite as units with a rule of their own, as the sleep cell was for the gate).
 | wave 5: mended dreams in other lands, at other sizes, with doubt | DONE (2026-11-25), N1 met on all five: with doubt as copies with doubt, and with no fading of wires. Side 12: 0.65-0.80 of copies, the maze 0.56-0.71 (guessed 0.8-0.95, wrong): far trips, a walk's reach. Copies cost 900-1 200 hops a tick (guessed 150-400, wrong). The knee of size as with copies |
 | senses 1: rooms that look alike, eyes that err (`--alike`, `--noise`) | DONE (2026-11-26), breadth: the brain is undone as a table is (8 rooms of 64 alike: 0.2 of the clean life; noise 0.02: 0.32-0.40); doubt's parts harm under noise (guessed a help); with rooms alike no size helps; UNDER NOISE SIZE PAYS (128 / 256 / 512 cells: 0.14-0.21 / 0.32-0.40 / 0.47-0.56 of the clean life) |
 | wave 6: a dream that reaches far (walks twice as long; four times the walks) | DONE (2026-11-26): walks of 64 steps, the maze 0.72-0.88 of copies (from 0.56-0.71), side 12 0.86-0.88 (0.79-0.81), hops x1.3-1.4; four times the walks buy less at three times the price |
-| senses 2: what size buys when eyes err (to 2048 cells; the grower under noise) | running (2026-11-26): guesses |
-| senses 3: what the brain said it would see weighed against what it sees (`--trust`) | running (2026-11-26), bars T1-T5. On the tables: nothing lost clean, explorer 129 to 228-265 at noise 0.02. One life of the brain: 65 to 126, the last third 90 |
+| senses 2: what size buys when eyes err (to 2048 cells; the grower under noise) | DONE (2026-11-27): at noise 0.02, 128 / 256 / 512 / 1024 cells eat 0.15-0.26 / 0.33-0.43 / 0.47-0.56 / 0.54-0.64 of the clean life, flat by 2048; at 0.05 still x1.4-1.7 a doubling at 1024; never the far trip. The grower goes to its cap and eats 0.60-0.68 of the brain born big (guessed 0.8-0.9) |
+| senses 3: what the brain said it would see weighed against what it sees (`--trust`) | DONE (2026-11-27), the rule picked reach 1: T1-T4 met (noise 0.02: x1.8-1.95, 0.63-0.72 of the clean life, last third 0.72-0.81, no life locked; clean 0.92-0.99), T5 MISSED (a land that changes: 0.84-1.10, three lineages of five): with 12 bits to a look trust makes twins of rooms a bit apart |
+| senses 4: a wider eye (`--eye`), the same genome, nothing searched again | running (2026-11-27): guesses. One life: 24 and 48 bits eat more than 12 (290, 287 against 260); 48 bits at noise 0.02: 40 without trust, 151 with |
 | growth 1: cells in mid-life in a land; a brain that gives itself cells when surprised (`--grow`, `--grows`) | DONE (2026-11-25), H1-H4 met on all five lineages at both sides: it ends as one born big (last third 0.97-1.02), eats 0.84-0.90 of it over the life, x3-40 the brain left small; 256 cells in the land of 256 ways, 512-1024 in the land of 576. Its surprise cannot tell "not yet learnt" from "too small" (the size follows the clock). Buys the map and the map sooner, nothing new |
 | 4b the body's sense asked of a search (`Plan.body`) | one lineage of five finds a use for it (108 links at 256 cells, a quarter of the hand-made dendrites, twice as much at every doubling, one hop deep); B1-B4 missed. The dendrite per way stays by hand |
 

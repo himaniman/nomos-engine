@@ -72,6 +72,7 @@ class Land:
     alike: float = 0.0      # this share of the rooms wear the look of another room
     anyroom: bool = False   # with `alike`: the rooms with a tree too (off: every tree's room looks like no other)
     noise: float = 0.0      # eyes that err: the chance, a tick, that a bit of the look seen is wrong
+    eye: int = 0            # a wider eye: the bits of a look (0: as many as the genome was searched with)
 
     @property
     def rooms(self) -> int:
@@ -157,6 +158,17 @@ def moved(nxt: torch.Tensor, shape: Land, gen: torch.Generator) -> torch.Tensor:
         else:
             put(*opens[i], True)
     return new
+
+
+def wide(rooms: int, bits: int, gen: torch.Generator) -> torch.Tensor:
+    """Looks of `bits` bits for the rooms of a land, at random, all distinct: a wider eye than
+    the genome was searched with. The brain is grown with as many sensory and output cells."""
+    if not 1 <= bits <= 60:
+        raise ValueError("a look is kept as one number: 60 bits at most")
+    while True:
+        looks = (torch.rand(rooms, bits, generator=gen) < 0.5).float() * 2 - 1
+        if len(set(keys(looks))) == rooms:
+            return looks
 
 
 def twins(looks: torch.Tensor, trees: torch.Tensor, shape: Land, gen: torch.Generator) -> torch.Tensor:
@@ -419,7 +431,7 @@ class Mind(Blind):
         self.before = None                      # the look of the tick before
         deaf = copy.copy(brain.t)               # the examiner's twin: it sees and does not learn
         deaf.plan = replace(deaf.plan, learn=False)
-        self.deaf = type(brain)(deaf, {"I": brain.n["I"]})
+        self.deaf = type(brain)(deaf, dict(brain.n))
 
     def more(self, cells: int) -> None:
         """BY HAND: the brain grows to `cells` interneurons and goes on with what it knew."""
@@ -429,7 +441,7 @@ class Mind(Blind):
         louder = cells / old if self.scaled and not self.brain.t.plan.spoken else 1.0
         self.brain, self.state = self.brain.more(self.state, cells - old, self.gen, scale=self.scaled)
         self.body.more(old, cells, louder)
-        self.deaf = type(self.brain)(self.deaf.t, {"I": cells})
+        self.deaf = type(self.brain)(self.deaf.t, dict(self.brain.n))
         self.grew.append((self.age, cells))
         self.clock = 0
 
@@ -767,7 +779,8 @@ def body_for(arm: str, model, m: int, looks, nxt, gen, **think):
         return Table((looks, nxt) if arm == "oracle" else None, curious=arm in ("seeker", "explorer", "doubter"),
                      far=arm in ("explorer", "doubter"), doubt=think.get("doubt", 0) if arm == "doubter" else 0,
                      trust=think.get("trust", 0))
-    return Mind(model.grow(m), gen, numb=arm == "numb", **think)
+    eye = looks.shape[-1]               # as many sensory and output cells as a look has bits
+    return Mind(model.grow({"I": m, "S": eye, "O": eye}), gen, numb=arm == "numb", **think)
 
 
 def known_map(mind: Mind, looks, nxt, walked) -> dict:
@@ -903,6 +916,8 @@ def examine(arm: str, shape: Land, lives: int = 16, path: str | None = None, m: 
     for i in range(lives):
         gen = torch.Generator().manual_seed(seed + 1000 * shape.side + i)
         looks, nxt, trees, start = land(bits, shape, gen)
+        if shape.eye:                           # dice of their own: the land's ways, trees and fruits as before
+            looks = wide(len(looks), shape.eye, torch.Generator().manual_seed(seed + 1000 * shape.side + i + 611_953))
         if shape.alike:                         # dice of their own: the ways, trees and fruits of the land of rooms all unlike
             looks = twins(looks, trees, shape, torch.Generator().manual_seed(seed + 1000 * shape.side + i + 104_729))
         later, end = None, nxt
@@ -960,6 +975,9 @@ def main() -> None:
                    help="with --alike: the rooms with a tree may look like another room too")
     p.add_argument("--noise", type=float, default=0.0,
                    help="eyes that err: the chance, a tick, that a bit of the look the body sees is wrong")
+    p.add_argument("--eye", type=int, default=0,
+                   help="a wider eye: looks of this many bits (0: the 12 the genome was searched with); the brain"
+                        " is grown with as many sensory and output cells, nothing searched again")
     p.add_argument("--trust", type=int, default=0,
                    help="by hand: what the body sees within this many bits of what it said it would see by the way"
                         " it went is taken for that, if that look was seen more often (the yardsticks too)")
@@ -1022,7 +1040,7 @@ def main() -> None:
         p.error("--reborn is a look at a land that changes: give --shift")
     if a.anyroom and not a.alike:
         p.error("--anyroom is of rooms that look alike: give --alike")
-    if a.why and (a.alike or a.noise):
+    if a.why and (a.alike or a.noise or a.eye):
         p.error("--why looks at a land of rooms all unlike, seen as they are")
     if a.sure and not a.explore:
         p.error("--sure needs the line --explore draws between loud and quiet")
@@ -1034,7 +1052,7 @@ def main() -> None:
         p.error("--grow SIZE ... needs --at SHARE ..., one for each")
     if a.grows and not a.most:
         p.error("--grows needs --most, the size the brain may grow to")
-    shape = Land(a.side, a.walls, a.trees, a.ticks, a.shift, a.reborn, a.alike, a.anyroom, a.noise)
+    shape = Land(a.side, a.walls, a.trees, a.ticks, a.shift, a.reborn, a.alike, a.anyroom, a.noise, a.eye)
     think = {"depth": a.depth, "budget": a.budget, "slack": a.slack, "imagery": a.imagery, "mumble": a.mumble,
              "curious": a.curious, "keep": a.keep, "explore": a.explore, "sure": a.sure, "wave": a.wave,
              "dreams": a.dreams, "cut": a.cut, "again": a.again,
@@ -1045,7 +1063,8 @@ def main() -> None:
     ground = ((f".walls{a.walls:g}" if a.walls != 0.3 else "") + (f".trees{a.trees}" if a.trees else "")
               + (f".ticks{a.ticks}" if a.ticks else "") + (f".shift{a.shift:g}" if a.shift else "")
               + (".reborn" if a.reborn else "") + (f".alike{a.alike:g}" if a.alike else "")
-              + (".anyroom" if a.anyroom else "") + (f".noise{a.noise:g}" if a.noise else ""))
+              + (".anyroom" if a.anyroom else "") + (f".noise{a.noise:g}" if a.noise else "")
+              + (f".eye{a.eye}" if a.eye else ""))
     print(f"{shape.side}x{shape.side} rooms ({4 * shape.rooms} ways), {shape.n_trees} trees,"
           f" {shape.life} ticks a life, {a.lives} lives")
     if a.why:

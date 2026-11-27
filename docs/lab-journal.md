@@ -6579,3 +6579,31 @@ the tables nothing is lost clean and the explorer goes from 129 to 228-265 at no
 life of the brain: 65 to 126, and 90 in the last third; it mends only as far as its word is
 right, which under noise is late. Queued with a pilot, a rule and bars T1-T5 behind the
 sizes.
+
+## 2026-11-27 — size buys back a part of what noise takes; the brain's own word, trusted, doubles a noisy life; and the same genome takes an eye four times as wide
+
+- Size under noise (step 2): at noise 0.02 a brain of 128 / 256 / 512 / 1024 cells eats
+  0.15-0.26 / 0.33-0.43 / 0.47-0.56 / 0.54-0.64 of its clean life and 2048 cells add nothing
+  more; at 0.05 a doubling is still worth x1.4-1.7 at 1024 cells. The guesses held. Size
+  never gives back the far trip. A brain that gives itself cells goes to its cap in a noisy
+  land and eats 0.60-0.68 of the one born big; I had guessed 0.8-0.9.
+- `--trust` (step 3): the rule picked a reach of one bit. T1-T4 met: at noise 0.02 a life is
+  x1.8-1.95, 0.63-0.72 of a clean one, the last third 0.72-0.81, no life locked, and it adds
+  to size. T5 missed: in a land that changes it costs up to a sixth on two lineages. I had
+  predicted no cost, from the tables. The brain's word, unlike a table's, is sometimes a
+  room one bit from the right one, and trust confirms it.
+- Both steps point at the eye: 12 bits to a look. A look at one life: the same genome grown
+  with 24 or 48 sensory cells, nothing searched again, eats more than with 12, and at 48
+  bits a noise that spoils 0.62 of the looks is taken at 151 meals with trust (40 without),
+  102 in the last third.
+
+The user asked where the line stands against a brain in a real body (an ESP32 at 100 Hz, or
+an L4 card behind one). My answer, kept here: the instrument is good for one thing, a map of
+what follows what, learned in one walk by a local rule at the price of one sweep of the
+wires a tick; what is by hand is everything that uses the map, and the senses were a toy
+until this week. Sizes, counted and not measured: an ESP32-S3 holds 256-512 cells wired from
+every cell at 100 Hz without thought; an L4 some 5 000 with a full thought on every tick and
+20 000-30 000 without; and the tissue's tick is a step from place to place, not a turn of
+the motor loop.
+
+Set up next: step 4, the wider eye, as breadth with guesses.

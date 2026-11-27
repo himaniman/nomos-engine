@@ -1445,3 +1445,24 @@ def test_what_a_body_said_it_would_see_is_weighed_against_what_it_sees():
     clean = [world.live(world.body_for("explorer", None, 0, looks, nxt, gen(2), trust=reach), looks, nxt, trees, start,
                         600, gen(3), fruits=5)["meals"] for reach in (0, 1)]
     assert clean[0] == clean[1]                                     # and where the eyes do not err, the same life
+
+
+@torch.no_grad()
+def test_the_same_genome_takes_a_wider_eye_and_the_land_under_it_is_the_same():
+    from tissue import world
+    looks = world.wide(25, 40, gen(4))
+    assert looks.shape == (25, 40) and len(set(world.keys(looks))) == 25
+    assert torch.equal(looks, world.wide(25, 40, gen(4)))
+    torch.manual_seed(0)
+    genome = Tissue(replace(RUNG1, still=True), ITEM)
+    shape = world.Land(side=3, ticks=40)
+    narrow, nxt, trees, start = world.land(12, shape, gen(1))
+    eye = world.wide(9, 40, gen(4))
+    mind = world.body_for("thinks", genome, 16, eye, nxt, gen(2), budget=32, trust=3)
+    assert mind.brain.n["S"] == mind.brain.n["O"] == mind.deaf.n["S"] == 40 and mind.bits == 40
+    life = world.live(mind, eye, nxt, trees, start, 40, gen(3), fruits=5, noise=0.02)
+    assert world.known_map(life["body"], eye, nxt, life["walked"])["gone"] > 0      # the examiner can still ask it
+    again = world.body_for("thinks", genome, 16, eye, nxt, gen(2), budget=32, trust=3)
+    assert world.live(again, eye, nxt, trees, start, 40, gen(3), fruits=5, noise=0.02)["meals"] == life["meals"]
+    plain = world.body_for("thinks", genome, 16, narrow, nxt, gen(2), budget=32)
+    assert plain.brain.n["S"] == 12

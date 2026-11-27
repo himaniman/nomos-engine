@@ -908,25 +908,30 @@ pick the same neighbour (see `laws/evolvability_moving.nomos`).
   doubling; clean x1.03). WAVE STEP 6 DONE: walks of 64 steps reach farther (the maze
   0.72-0.88 of copies from 0.56-0.71, side 12 0.86-0.88, hops x1.3-1.4); four times the walks
   buy less at three times the price.
-  SENSES, STEP 2, RUNNING ON THE VM, NOT COLLECTED (started 2026-11-26 evening local): queue
-  `out/jobs20.txt`, log `out/jobs/queue20.log`, jobs `s2-*`: what size buys under noise (0.02:
-  1024 cells, 2048 on two genomes; 0.005 and 0.05: 128, 512, 1024), the clean land at 1024
-  cells, the brain that gives itself cells under noise. Guesses in the note ("Senses, step
-  2"). AFTER IT: a mechanism for noise (what the brain said it would see weighed against
-  what it sees), then rooms alike. Scratch: `exam19.py`, `twinlook.py`, `jobs20.py`.
-  SENSES, STEP 3, RUNNING BEHIND IT, NOT COLLECTED: `--trust REACH` (`world.Trust`, BY HAND, in
+  SENSES, STEPS 2 AND 3 DONE (2026-11-27). STEP 2, size under noise: at noise 0.02, 128 / 256 /
+  512 / 1024 cells eat 0.15-0.26 / 0.33-0.43 / 0.47-0.56 / 0.54-0.64 of the clean life, flat by
+  2048 cells (two genomes); at 0.05 still x1.4-1.7 a doubling at 1024; at 0.005 flat at 0.9 by
+  512. Size never buys the far trip. The brain that gives itself cells goes to its cap there
+  and eats 0.60-0.68 of the one born big. STEP 3, `--trust REACH` (`world.Trust`, BY HAND, in
   the tables and the brain): the body counts how often it has seen each look; a look within
   REACH bits of the one it said it would see by the way it went is taken for that one, if
-  that one was seen more often. On the tables it costs nothing in the clean land or in one
-  that changes and takes the explorer from 129 to 228 (reach 1) / 265 (reach 2) at noise 0.02
-  (`runs/tissue/world8*.yardsticks.trust*.json`). One life of the brain: 65 to 126 meals,
-  the last third 90 of 110; it mends as far as its word is right, so the first third is not
-  helped. A memory of looks alone (no word of the brain) FAILED as a ceiling and was taken
-  out: with 12 bits to a look six pairs of rooms differ by a bit. Queue `out/jobs21.txt`,
-  log `out/jobs/queue21.log`, jobs `s3-*`: the pilot (`--seed 1`, reach 1 and 2, noise 0.02),
-  the exam for both reaches (three noises, clean, a land that changes, 128 / 512 cells, the
-  grower). TO COLLECT: the pilot first and the written rule, then bars T1-T5 (note: "Senses,
-  step 3"). Scratch: `trustlook.py`, `jobs21.py`.
+  that one was seen more often. The rule picked reach 1. T1-T4 MET: noise 0.02, 203 / 223 /
+  208 / 185 / 206 (x1.8-1.95; 0.63-0.72 of the clean life; last third 0.72-0.81; far trips
+  straight 0.44-0.55 from 0.02-0.04; no life locked); clean land 0.92-0.99. T5 MISSED: in a
+  land that changes 0.84-1.10 of the brain without it (three lineages of five): WITH 12 BITS
+  TO A LOOK ROOMS LIE A BIT OR TWO APART and trust makes twins of them. Noise 0.05 wants
+  reach 2 (x3-4.9). Size and trust add up (512 cells: 240-272). With trust the grower stops
+  at 512 cells in all lives. A memory of looks alone FAILED as a ceiling at 12 bits.
+  THE USER'S TARGET, SAID 2026-11-27: a brain put into the REAL world, on an ESP32 at 100 Hz
+  ticks with the largest brain that fits, or on an L4 card with an ESP32 as the link.
+  SENSES, STEP 4, A WIDER EYE, RUNNING ON THE VM, NOT COLLECTED (started 2026-11-27 midday
+  local): `--eye BITS` (`world.wide`): the same land's rooms given looks of BITS bits, the
+  brain grown with as many sensory and output cells, NOTHING SEARCHED AGAIN. One life: 12 /
+  24 / 48 bits eat 260 / 290 / 287; 48 bits at noise 0.02 a bit: 40 without trust, 151 with
+  trust 4 (last third 102). Queue `out/jobs22.txt`, log `out/jobs/queue22.log`, jobs `s4-*`:
+  24 and 48 bits clean; 48 bits at noise 0.02 with trust 0 / 2 / 4 / 6, at 0.05 with trust
+  6 / 8; trust 4 clean and in a land that changes; 128 / 512 cells. Guesses in the note
+  ("Senses, step 4"). Scratch: `exam20.py`, `exam21.py`, `trustlook.py`, `wide.py`, `jobs22.py`.
   FORGETTING BY HAND, a pilot only: `Plan.fade` / `--fade F` (wires lose a share of themselves
   on every tick seen; off unless asked) makes the brain WRONG about a way before it makes it
   quiet (one life: 234 meals to 163 at 0.001). Fading alone is not doubt; doubt needs the cell

@@ -6602,8 +6602,8 @@ an L4 card behind one). My answer, kept here: the instrument is good for one thi
 what follows what, learned in one walk by a local rule at the price of one sweep of the
 wires a tick; what is by hand is everything that uses the map, and the senses were a toy
 until this week. Sizes, counted and not measured: an ESP32-S3 holds 256-512 cells wired from
-every cell at 100 Hz without thought; an L4 some 5 000 with a full thought on every tick and
-20 000-30 000 without; and the tissue's tick is a step from place to place, not a turn of
-the motor loop.
+every cell at 100 Hz without thought (256 safely; 512 at 20-30 Hz); an L4 some 4 000-5 000
+with a full thought on every tick and 15 000-20 000 without; and the tissue's tick is a step
+from place to place, not a turn of the motor loop.
 
 Set up next: step 4, the wider eye, as breadth with guesses.

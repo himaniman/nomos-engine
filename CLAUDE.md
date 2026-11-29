@@ -924,14 +924,20 @@ pick the same neighbour (see `laws/evolvability_moving.nomos`).
   at 512 cells in all lives. A memory of looks alone FAILED as a ceiling at 12 bits.
   THE USER'S TARGET, SAID 2026-11-27: a brain put into the REAL world, on an ESP32 at 100 Hz
   ticks with the largest brain that fits, or on an L4 card with an ESP32 as the link.
-  SENSES, STEP 4, A WIDER EYE, RUNNING ON THE VM, NOT COLLECTED (started 2026-11-27 midday
-  local): `--eye BITS` (`world.wide`): the same land's rooms given looks of BITS bits, the
-  brain grown with as many sensory and output cells, NOTHING SEARCHED AGAIN. One life: 12 /
-  24 / 48 bits eat 260 / 290 / 287; 48 bits at noise 0.02 a bit: 40 without trust, 151 with
-  trust 4 (last third 102). Queue `out/jobs22.txt`, log `out/jobs/queue22.log`, jobs `s4-*`:
-  24 and 48 bits clean; 48 bits at noise 0.02 with trust 0 / 2 / 4 / 6, at 0.05 with trust
-  6 / 8; trust 4 clean and in a land that changes; 128 / 512 cells. Guesses in the note
-  ("Senses, step 4"). Scratch: `exam20.py`, `exam21.py`, `trustlook.py`, `wide.py`, `jobs22.py`.
+  SENSES, STEP 4 DONE (2026-11-29), A WIDER EYE: `--eye BITS` (`world.wide`): the same land's
+  rooms given looks of BITS bits, the brain grown with as many sensory and output cells,
+  NOTHING SEARCHED AGAIN. Clean: 24 / 48 bits eat x1.03-1.04 / x1.01-1.03 the life with 12.
+  Trust at 48 bits costs NOTHING, to the meal (clean and in a land that changes: T5's miss
+  was the crowded 12-bit code). Noise 0.02 a bit: 48 bits, no trust 44-60, trust 4 196-211
+  (0.62-0.65 of clean, last third 0.90-0.93), 512 cells 273-291; 24 bits with trust 3
+  253-271 (0.80-0.83: the best noisy life; guessed 0.5-0.6). TRUST NEEDS A FOOTHOLD: 48 bits
+  at noise 0.05 a bit (0.91 of the looks wrong) 10-14 meals, 128 cells at 0.02 16-18: the
+  brain's word never comes right, nothing is mended; a cliff, not a slope (both guesses
+  wrong). A thought costs 2 000-2 500 hops a tick with a wide eye, 6 000-13 000 under noise.
+  STEP 4b RUNNING ON THE VM, NOT COLLECTED (2026-11-29): queue `out/jobs23.txt`, log
+  `out/jobs/queue23.log`, jobs `s4b-*` (1024 cells, noise 0.03, noise 0.05 at 512 / 1024
+  cells, 24 bits at 128 / 512 cells and at noise 0.05); guesses in the note ("Senses, step
+  4b"). Scratch: `exam22.py`, `jobs23.py`.
   FORGETTING BY HAND, a pilot only: `Plan.fade` / `--fade F` (wires lose a share of themselves
   on every tick seen; off unless asked) makes the brain WRONG about a way before it makes it
   quiet (one life: 234 meals to 163 at 0.001). Fading alone is not doubt; doubt needs the cell

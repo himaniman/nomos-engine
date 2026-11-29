@@ -6607,3 +6607,26 @@ with a full thought on every tick and 15 000-20 000 without; and the tissue's ti
 from place to place, not a turn of the motor loop.
 
 Set up next: step 4, the wider eye, as breadth with guesses.
+
+## 2026-11-29 — a wider eye makes trust free and a noisy life nearly clean by its end; and trust needs a foothold
+
+Step 4 of the senses, collected (70 runs, five lineages, nothing searched again).
+
+- The same genome grown with 24 or 48 sensory and output cells eats x1.01-1.04 the life
+  with 12 bits. Guess held.
+- With 48 bits trust costs nothing, and exactly nothing: all 80 clean lives and all 80 lives
+  in a land that changes are the same lives to the meal with it and without. The miss of T5
+  was the crowded 12-bit code.
+- Noise 0.02 a bit. 48 bits (0.62 of the looks wrong): 44-60 meals without trust, 196-211
+  with trust 4 (0.62-0.65 of the clean life, the last third 0.90-0.93); 512 cells 273-291.
+  24 bits with trust 3: 253-271, 0.80-0.83, the last third 0.97-1.00: I had guessed 0.5-0.6.
+  At one noise a bit there is a best width of eye.
+- Two guesses badly wrong, and they are the finding. At noise 0.05 a bit with 48 bits (0.91
+  of the looks wrong) the brain eats 10-14, as good as blind; I had guessed 0.3-0.4 of a
+  clean life. With 128 cells at noise 0.02 it eats 16-18; I had guessed half of 256 cells.
+  Trust rests on the brain's own word, and the word comes right only where the same look
+  comes often enough to be held. Below that there is no slope, only a cliff (128 to 256
+  cells: x11-13).
+
+Set up next: step 4b (where the cliff lies; does size carry a brain over it), and the first
+step toward a body: the look of a place made by range finders.
